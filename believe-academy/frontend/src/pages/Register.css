@@ -1,0 +1,744 @@
+/* ============================================
+   BELIEVE ACADEMY - PROFESSIONAL REGISTER PAGE
+   Premium Design with Animations
+   ============================================ */
+
+/* Page Layout */
+.register-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F7F8F0;
+  overflow: hidden;
+}
+
+.register-page.mounted .register-hero,
+.register-page.mounted .register-form-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   LEFT SIDE - HERO SECTION
+   ============================================ */
+.register-hero {
+  flex: 1;
+  background: linear-gradient(135deg, #355872 0%, #1a2a3a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.register-hero .hero-content {
+  max-width: 540px;
+  position: relative;
+  z-index: 10;
+  color: white;
+}
+
+/* Logo */
+.register-hero .hero-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.8s ease-out 0.2s both;
+}
+
+.register-hero .logo-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.register-hero .logo-icon svg {
+  width: 28px;
+  height: 28px;
+  color: white;
+}
+
+.register-hero .logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Hero Title */
+.register-hero .hero-title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.register-hero .gradient-text {
+  background: linear-gradient(135deg, #9CD5FF 0%, #7AAACE 50%, #fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.register-hero .hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Feature List */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-icon {
+  width: 24px;
+  height: 24px;
+  background: rgba(156, 213, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #9CD5FF;
+  font-weight: 700;
+}
+
+.feature-item span {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* Trust Badges */
+.trust-badges {
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.trust-label {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.company-logos {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.company-logo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.5;
+  letter-spacing: 1px;
+}
+
+/* Background Elements */
+.register-hero .hero-bg-elements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.register-hero .bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.register-hero .circle-1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -150px;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.register-hero .circle-2 {
+  width: 350px;
+  height: 350px;
+  bottom: -100px;
+  left: -100px;
+  animation: pulse 6s ease-in-out infinite 1s;
+}
+
+.register-hero .floating-icon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+}
+
+.register-hero .icon-1 { top: 15%; left: 10%; animation-delay: 0s; }
+.register-hero .icon-2 { top: 25%; right: 15%; animation-delay: 1s; }
+.register-hero .icon-3 { bottom: 20%; left: 20%; animation-delay: 2s; }
+.register-hero .icon-4 { bottom: 30%; right: 10%; animation-delay: 1.5s; }
+
+/* ============================================
+   RIGHT SIDE - FORM SECTION
+   ============================================ */
+.register-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 3rem;
+  background: white;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  overflow-y: auto;
+}
+
+.register-form-section .form-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Form Header */
+.register-form-section .form-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.register-form-section .form-header h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a2a3a;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.register-form-section .form-header p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Error Alert */
+.register-form-section .error-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.25rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #dc2626;
+  margin-bottom: 1.5rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+.register-form-section .error-alert svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Social Login */
+.register-form-section .social-login {
+  margin-bottom: 1.25rem;
+}
+
+.register-form-section .social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #e2e8f0;
+  background: white;
+  color: #1a2a3a;
+}
+
+.register-form-section .social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.register-form-section .social-btn:hover {
+  border-color: #4285f4;
+  background: #f8fafc;
+  transform: translateY(-2px);
+}
+
+/* Divider */
+.register-form-section .divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.register-form-section .divider::before,
+.register-form-section .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.register-form-section .divider span {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Form Inputs */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-form-section .input-group {
+  position: relative;
+}
+
+.register-form-section .input-wrapper {
+  position: relative;
+}
+
+.register-form-section .input-wrapper input {
+  width: 100%;
+  padding: 16px 45px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #1a2a3a;
+}
+
+.register-form-section .input-wrapper input:hover {
+  border-color: #cbd5e1;
+}
+
+.register-form-section .input-wrapper input:focus {
+  outline: none;
+  border-color: #7AAACE;
+  box-shadow: 0 0 0 4px rgba(122, 170, 206, 0.15);
+}
+
+.register-form-section .input-wrapper label {
+  position: absolute;
+  left: 45px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  padding: 0 6px;
+}
+
+.register-form-section .input-wrapper input:focus + label,
+.register-form-section .input-wrapper input:not(:placeholder-shown) + label {
+  top: 0;
+  font-size: 0.75rem;
+  color: #355872;
+  font-weight: 600;
+}
+
+.register-form-section .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  transition: color 0.3s ease;
+}
+
+.register-form-section .input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.register-form-section .input-wrapper input:focus ~ .input-icon {
+  color: #355872;
+}
+
+.register-form-section .password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.register-form-section .password-toggle:hover {
+  opacity: 1;
+}
+
+/* Password Strength */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-bar.weak .strength-fill {
+  background: #dc2626;
+}
+
+.strength-bar.medium .strength-fill {
+  background: #d97706;
+}
+
+.strength-bar.strong .strength-fill {
+  background: #059669;
+}
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.strength-label.weak { color: #dc2626; }
+.strength-label.medium { color: #d97706; }
+.strength-label.strong { color: #059669; }
+
+/* Role Selector */
+.role-selector {
+  margin-top: 0.5rem;
+}
+
+.role-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.role-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.role-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.role-option:hover .role-content {
+  border-color: #7AAACE;
+}
+
+.role-option.selected .role-content {
+  border-color: #355872;
+  background: linear-gradient(135deg, rgba(53, 88, 114, 0.05), rgba(122, 170, 206, 0.1));
+}
+
+.role-icon {
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+.role-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a2a3a;
+}
+
+.role-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* Terms Checkbox */
+.terms-checkbox {
+  margin-top: 0.5rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #64748b;
+  position: relative;
+  padding-left: 28px;
+}
+
+.checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-label .checkmark {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.checkbox-label input:checked + .checkmark {
+  background: #355872;
+  border-color: #355872;
+}
+
+.checkbox-label input:checked + .checkmark::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.checkbox-label a {
+  color: #355872;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.checkbox-label a:hover {
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.register-form-section .submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #355872 0%, #1a2a3a 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-form-section .submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.register-form-section .submit-btn:hover::before {
+  left: 100%;
+}
+
+.register-form-section .submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(53, 88, 114, 0.3);
+}
+
+.register-form-section .submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.register-form-section .submit-btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.register-form-section .submit-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* Button Loader */
+.register-form-section .btn-loader {
+  display: flex;
+  gap: 6px;
+}
+
+.register-form-section .btn-loader span {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: bounce 1.4s ease-in-out infinite both;
+}
+
+.register-form-section .btn-loader span:nth-child(1) { animation-delay: -0.32s; }
+.register-form-section .btn-loader span:nth-child(2) { animation-delay: -0.16s; }
+.register-form-section .btn-loader span:nth-child(3) { animation-delay: 0s; }
+
+/* Login Link */
+.register-form-section .login-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.register-form-section .login-link a {
+  color: #355872;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-form-section .login-link a:hover {
+  color: #7AAACE;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.03; }
+  50% { transform: scale(1.05); opacity: 0.06; }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+  .register-hero {
+    display: none;
+  }
+  
+  .register-form-section {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-form-section .form-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .register-form-section .submit-btn {
+    padding: 14px 20px;
+  }
+}

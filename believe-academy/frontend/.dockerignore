@@ -1,0 +1,73 @@
+# ================================================
+# BELIEVE ACADEMY - FRONTEND DOCKERIGNORE
+# ================================================
+
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+yarn.lock
+package-lock.json
+
+# Build output (we build inside Docker)
+dist
+build
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# IDE and Editor
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+docs/
+
+# Tests
+__tests__
+*.test.js
+*.test.jsx
+*.spec.js
+*.spec.jsx
+coverage
+.nyc_output
+
+# Docker files
+Dockerfile
+.docker
+
+# Logs
+logs
+*.log
+
+# Temporary files
+tmp
+temp
+.tmp
+.temp
+
+# Storybook
+.storybook
+storybook-static
+
+# ESLint cache
+.eslintcache
